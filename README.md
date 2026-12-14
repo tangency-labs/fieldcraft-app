@@ -1,4 +1,4 @@
-# forcecraft-app
+# fieldcraft-app
 
 Publishes the FieldCraft web app at https://app.forcecraft.io/.
 
