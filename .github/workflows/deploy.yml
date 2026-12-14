@@ -52,6 +52,17 @@ jobs:
           tar -xzf trunk.tar.gz -C "$HOME/.local/bin"
           rm trunk.tar.gz
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Add swap
+        # wasm-bindgen and wasm-opt on the release wasm need more than the runner's 16 GB of memory;
+        # without swap the runner is shut down at that step.
+        run: |
+          sudo swapoff -a
+          sudo rm -f /mnt/swapfile /swapfile
+          sudo fallocate -l 24G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
       - name: Assemble the site
         id: site
         env:
